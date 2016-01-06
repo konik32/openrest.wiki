@@ -2,7 +2,7 @@ OpenRest filters allows to query application resources (entities) with predefine
 
 ## Configuration
 
-Add openrest-filters and openrest-filters-querydsl dependecies.
+Add `openrest-filters` and `openrest-filters-querydsl` dependecies.
 Add `@EnableOpenRestQueryDslFilters` annotation to your configuration class.
 
 ## @PredicateRepository
