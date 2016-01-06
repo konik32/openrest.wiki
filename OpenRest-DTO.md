@@ -31,9 +31,44 @@ public void setName(String name){
     this.nameSet = true; 
 }
 ```
+
+## @ValidateExpression
+
+`@ValidateExpression` marks DTO fields that will be validated with SpEL expression
+
+`@ValidateExpression` parameters:
+
+- `value` - holds SpEL string which will be evaluated with Spring Security Context, DTO object and entity(in PATCH requests) under `dto` and `entity` keywords. To validate referenced objects use `@Valid` annotation (objects under `dto` and `entity` keywords are updated while validator traverses object graph).   
+
+```
+@ValidateExpression("#{dto.password != null && entity.password != null? @passwordService.checkIfCorrectPassword(entity.password): true}")
+private String password;
+```
+
+To use this annotation you should declare `DtoFieldExpressionValidator` bean.
+
 ## @Value
 
 `@Value` annotations can be used with DTOs in the same way as in Projections
+
+## DtoAuthorizationStrategy
+
+You can define DTO authoriztion business logic by implementing `DtoAuthorizationStrategy` strategy interface and passing its type to `@AuthorizeDto` annotation `value` parameter. 
+
+```
+public interface IsAdmin extends DtoAuthorizationStrategy<LoggedUser, Object, Object>{
+    public boolean isAuthorized(LoggedUser principal, Object dto, Object entity){
+    	return principal.hasRole('ROLE_ADMIN');
+    }
+}
+
+@Dto(entityType = Product.class, type = DtoType.CREATE, name = "productCreateDto")
+@AuthorizeDto(IsAdmin.class)
+public class ProductCreateDto {}
+
+```
+
+If `@AuthorizeDto` annotation does not meet your needs you can add your custom `DtoAuthorizationStrategy` to `DtoAuthorizationStrategyMappingHandler`,
 
 ## BeforeCreateMappingHandler and BeforeUpdateMappingHandler
 
