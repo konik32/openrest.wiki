@@ -1,3 +1,10 @@
+OpenRest filters allows to query application resources (entities) with predefined predicates. Those predicates could be concatenated at request time to build a complete query. 
+
+## Configuration
+
+Add openrest-filters and openrest-filters-querydsl dependecies.
+Add `@EnableOpenRestQueryDslFilters` annotation to your configuration class.
+
 ## @PredicateRepository
 
 `@PredicateRepository` marks a class that holds set of `Predicate`'s. Annotation's parameters: 
