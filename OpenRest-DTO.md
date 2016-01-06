@@ -44,3 +44,7 @@ To default Spring Data Rest events OpenRest adds four new: `@HandleAfterCreateWi
 ## POST, PUT, PATCH requests
 
 `POST, PUT, PATCH /resource?dto=dtoName`
+
+## BeforeCreateMappingHandler and BeforeUpdateMappingHandler
+
+BeforeCreateMappingHandler and BeforeUpdateMappingHandler are invoked before dto to entity mapping. They are useful when you need to process dto or entity before mapping. OpenRest uses these handlers for `@Value` fields evaluation, validation and authorization.
